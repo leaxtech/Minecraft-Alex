@@ -12,7 +12,14 @@ if [ -n "$CUSTOM" ]; then
     MC_DIR="${CUSTOM/#\~/$HOME}"
 fi
 
-MODS_DIR="$MC_DIR/mods"
+MC_DIR="${MC_DIR%/}"
+if [ "$(basename "$MC_DIR")" = "mods" ]; then
+    MODS_DIR="$MC_DIR"
+    MC_DIR="$(dirname "$MC_DIR")"
+else
+    MODS_DIR="$MC_DIR/mods"
+fi
+
 CLEANUP=0
 
 if [ -f "$LOCAL_ZIP" ]; then

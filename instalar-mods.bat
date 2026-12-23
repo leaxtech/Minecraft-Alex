@@ -12,7 +12,14 @@ set "CUSTOM="
 set /p "CUSTOM=ENTER para usar esa ruta (o pega otra carpeta .minecraft): "
 if defined CUSTOM set "MC_DIR=%CUSTOM:"=%"
 
-set "MODS_DIR=%MC_DIR%\mods"
+if "%MC_DIR:~-1%"=="\" set "MC_DIR=%MC_DIR:~0,-1%"
+if /i "%MC_DIR:~-5%"=="\mods" (
+    set "MODS_DIR=%MC_DIR%"
+    set "MC_DIR=%MC_DIR:~0,-5%"
+) else (
+    set "MODS_DIR=%MC_DIR%\mods"
+)
+
 set "CLEANUP=0"
 
 if exist "%LOCAL_ZIP%" (
